@@ -10,16 +10,7 @@ const ler = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; }
 const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 const reais = (p) => "R$ " + p.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-const foto = (i, alt = "") => i.semFoto || SEM_FOTO.has(i.id)
-  ? `<span class="foto">${desenho(i.id)}</span>`
-  : `<span class="foto"><img src="fotos/${i.id}.jpg" alt="${alt}" width="526" height="526" loading="lazy"></span>`;
-
-// Itens ainda sem foto do anúncio ganham um desenho.
-const SEM_FOTO = new Set(["maquina-lavar"]);
-const FORMAS = {
-  "maquina-lavar": '<path d="M52 44h96v124H52z" fill="#fff"/><path d="M52 44h96v26H52z" fill="#c3cbe0"/><circle cx="68" cy="57" r="6" fill="#4b2bb3"/><path d="M106 53h32v8h-32z" fill="#22163f"/><circle cx="100" cy="118" r="34" fill="#9aa6c4"/><circle cx="100" cy="118" r="25" fill="#1f66e5"/><path d="M76 122q12-10 24 0t24 0a25 25 0 0 1-48 0" fill="#8fc3ff"/>',
-};
-const desenho = (id) => `<svg class="semfoto" viewBox="0 0 200 200" aria-hidden="true">${FORMAS[id] || ""}</svg>`;
+const foto = (i, alt = "") => `<span class="foto"><img src="fotos/${i.id}.jpg" alt="${alt}" width="526" height="526" loading="lazy"></span>`;
 
 /* casa que acende */
 const JAN = [[122, 184], [160, 184], [122, 230], [160, 230], [290, 184], [328, 184], [290, 230], [328, 230]];

@@ -40,5 +40,5 @@ export const ITENS = [
   { id: "potes-vidro", cat: "mesa", nome: "Kit 10 potes de vidro 640 ml", detalhe: "Herméticos, para marmita e freezer", preco: 188.10, link: ML + "kit-10-pote-de-vidro-marmita-hermetico-640ml-freezer-fitness-vitrex/p/MLB65269789" + fim(6600701296) },
   { id: "mesa-lateral", cat: "casa", nome: "Mesa lateral de apoio", detalhe: "Altura ajustável, madeira escura e preto", preco: 139.00, link: ML + "mesa-lateral-apoio-multiuso-base-plana-altura-ajustavel-fosco-madeira-escura-preto/p/MLB75046750" + fim(7159092990) },
   { id: "varal", cat: "limpeza", nome: "Varal de chão dobrável Kontuz", detalhe: "3 andares, com rodinhas", preco: 74.90, link: ML + "varal-de-chao-dobravel-kontuz-3-andares-e-rodinhas/p/MLB32387147" + fim(4435482520) },
-  { id: "maquina-lavar", cat: "eletro", nome: "Máquina de lavar Consul 12 kg", detalhe: "Branca, 110 V, com dosagem econômica", preco: null, link: ML + "maquina-de-lavar-branca-consul-12kg-com-dosagem-economica-e-cor-branco-110v/p/MLB59322248" + fim(4243087779) },
+  { id: "maquina-lavar", cat: "eletro", nome: "Máquina de lavar Consul 12 kg", detalhe: "Branca, 110 V, com dosagem econômica", preco: 1630.00, link: ML + "maquina-de-lavar-branca-consul-12kg-com-dosagem-economica-e-cor-branco-110v/p/MLB59322248" + fim(4243087779) },
 ];
