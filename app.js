@@ -15,12 +15,8 @@ const foto = (i, alt = "") => i.semFoto || SEM_FOTO.has(i.id)
   : `<span class="foto"><img src="fotos/${i.id}.jpg" alt="${alt}" width="526" height="526" loading="lazy"></span>`;
 
 // Itens ainda sem foto do anúncio ganham um desenho.
-const SEM_FOTO = new Set(["lixeira-antiodor", "lixeira-pedal", "escova-sanitaria", "ralador", "maquina-lavar"]);
+const SEM_FOTO = new Set(["maquina-lavar"]);
 const FORMAS = {
-  "lixeira-antiodor": '<path d="M62 74h76l-7 90H69z" fill="#c3cbe0"/><path d="M112 74h26l-7 90h-22z" fill="#9aa6c4"/><path d="M56 58q44-22 88 0v18H56z" fill="#22163f"/>',
-  "lixeira-pedal": '<path d="M64 70h72v94H64z" fill="#c3cbe0"/><path d="M114 70h22v94h-22z" fill="#9aa6c4"/><path d="M60 70q4-28 40-28t40 28z" fill="#22163f"/><path d="M84 164h32v10H84z" fill="#22163f"/>',
-  "escova-sanitaria": '<path d="M95 28h10v80H95z" fill="#9aa6c4"/><circle cx="100" cy="28" r="9" fill="#22163f"/><path d="M74 100h52v66H74z" fill="#c3cbe0"/><path d="M110 100h16v66h-16z" fill="#9aa6c4"/><path d="M70 94h60v12H70z" fill="#22163f"/>',
-  ralador: '<path d="M72 60h56l14 104H58z" fill="#c3cbe0"/><path d="M112 60h16l14 104h-22z" fill="#9aa6c4"/><path d="M82 60V42q18-14 36 0v18h-9V48q-9-5-18 0v12z" fill="#22163f"/><g fill="#5d5378"><circle cx="80" cy="84" r="4"/><circle cx="98" cy="84" r="4"/><circle cx="78" cy="106" r="4"/><circle cx="98" cy="106" r="4"/><circle cx="76" cy="128" r="4"/><circle cx="98" cy="128" r="4"/></g>',
   "maquina-lavar": '<path d="M52 44h96v124H52z" fill="#fff"/><path d="M52 44h96v26H52z" fill="#c3cbe0"/><circle cx="68" cy="57" r="6" fill="#4b2bb3"/><path d="M106 53h32v8h-32z" fill="#22163f"/><circle cx="100" cy="118" r="34" fill="#9aa6c4"/><circle cx="100" cy="118" r="25" fill="#1f66e5"/><path d="M76 122q12-10 24 0t24 0a25 25 0 0 1-48 0" fill="#8fc3ff"/>',
 };
 const desenho = (id) => `<svg class="semfoto" viewBox="0 0 200 200" aria-hidden="true">${FORMAS[id] || ""}</svg>`;
@@ -82,7 +78,7 @@ function pintarItem(i) {
     ligarDesfazer(i); return;
   }
   p.innerHTML = `${VOLTA}<article class="item">${foto(i, i.nome)}<div>
-    <h2>${i.nome}</h2><p class="det">${i.detalhe}</p>${preco(i)}${i.preco === null ? "" : "<small>Preço visto em 24/12. Pode ter mudado.</small>"}
+    <h2>${i.nome}</h2><p class="det">${i.detalhe}</p>${preco(i)}${i.preco === null ? "" : "<small>Preço visto em dezembro. Pode ter mudado.</small>"}
     <div class="passos" id="passos">
       <a class="bt azul" id="comprar" href="${i.link.replaceAll("&", "&amp;")}" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
       <button class="bt claro" id="ja" type="button">Já comprei este presente</button>
