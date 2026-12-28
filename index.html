@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa nova da Mari</title>
+<meta name="claude:search" content="Lista de presentes de casa nova. A pessoa escolhe um item, abre no Mercado Livre para comprar e marca que já comprou, e o item some da lista. Visual azul, roxo e branco, com o desenho de uma casa. Também chamada de chá de casa nova ou lista de presentes.">
+<meta name="description" content="Escolha um presente para a casa nova da Mari.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4b2bb3">
+<meta property="og:title" content="Casa nova da Mari">
+<meta property="og:description" content="Escolha um presente, compre e marque na lista para ninguém repetir.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%234b2bb3' d='M16 3 2 15h4v14h20V15h4z'/%3E%3Cpath fill='%23fff' d='M16 25s-6-4-6-7.500a3 3 0 0 1 6-1.500 3 3 0 0 1 6 1.500C22 21 16 25 16 25z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="aviso" role="status" hidden></p>
+
+<header id="topo">
+  <div class="dentro">
+    <div class="fala">
+      <h1>Casa nova da Mari</h1>
+      <p>Escolha um presente, compre no Mercado Livre e volte aqui para marcar. Ele sai da lista e ninguém repete.</p>
+      <p class="conta"><b id="feitos">0</b> <span id="fraseConta">presentes já escolhidos</span></p>
+    </div>
+    <svg id="casa" viewBox="0 0 480 330" role="img" aria-label="Desenho de uma casa. As janelas acendem conforme os presentes são escolhidos.">
+      <circle cx="392" cy="62" r="30" fill="#fff"/><circle cx="404" cy="54" r="27" fill="#4b2bb3"/>
+      <g fill="#b9a7ff"><circle cx="60" cy="52" r="3"/><circle cx="130" cy="24" r="2.500"/><circle cx="318" cy="30" r="3"/><circle cx="446" cy="122" r="2.500"/><circle cx="24" cy="128" r="2.500"/></g>
+      <ellipse cx="60" cy="312" rx="230" ry="74" fill="#3a1f94"/><ellipse cx="430" cy="312" rx="250" ry="88" fill="#3a1f94"/>
+      <path d="M296 88h34v62h-34z" fill="#8fc3ff"/><path d="M291 80h44v14h-44z" fill="#fff"/>
+      <path d="M98 158h284v142H98z" fill="#fff"/><path d="M322 158h60v142h-60z" fill="#dfe9ff"/>
+      <path d="M240 48 70 168h340z" fill="#2f7bff"/><path d="M240 48 410 168h-66z" fill="#1d5fd8"/>
+      <path d="M212 206a28 28 0 0 1 56 0v94h-56z" fill="#7c4dff"/><circle cx="257" cy="254" r="4" fill="#fff"/>
+      <g id="janelas"></g>
+      <path d="M-2000 300h4000v40h-4000z" fill="#2a1573"/>
+      <g><path d="M48 262h44v38H48z" fill="#2f7bff"/><path d="M44 254h52v12H44z" fill="#6aa6ff"/><path d="M66 254h8v46h-8zM70 254q-16-18-20-6 4 8 20 6 16-18 20-6-4 8-20 6" fill="#fff"/></g>
+      <g><path d="M392 270h36v30h-36z" fill="#a98bff"/><path d="M388 262h44v11h-44z" fill="#cdbcff"/><path d="M406 262h8v38h-8zM410 262q-14-16-18-5 4 7 18 5 14-16 18-5-4 7-18 5" fill="#fff"/></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section id="lista">
+    <div class="filtros">
+      <div id="chips" role="group" aria-label="Tipo de presente"></div>
+      <label for="ordem">Ordenar
+        <select id="ordem"><option value="lista">Como a Mari montou</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
+      </label>
+    </div>
+    <p id="carregando">Conferindo o que já foi escolhido…</p>
+    <ul id="grade"></ul>
+    <p id="vazio" hidden></p>
+  </section>
+  <section id="pagina" hidden></section>
+</main>
+
+<footer><p>Obrigada por fazer parte da casa nova. Os preços são aproximados e podem mudar no Mercado Livre.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
