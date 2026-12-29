@@ -4,7 +4,7 @@ import { abrirLoja } from "./loja.js";
 const $ = (i) => document.getElementById(i);
 const QUINZE_MIN = 15 * 60 * 1000;
 let comprados = null;      // null = ainda não sabemos
-let loja = null, cat = "todos", agradecendo = null;
+let loja = null, cat = "todos", agradecendo = null, porPix = false;
 
 const ler = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
 const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -12,9 +12,21 @@ const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } c
 const reais = (p) => "R$ " + p.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
 const foto = (i, alt = "") => `<span class="foto"><img src="fotos/${i.id}.jpg" alt="${alt}" width="526" height="526" loading="lazy"></span>`;
 
+/* pix */
+const PIX = { mostrar: "(21) 97627-6176", copiar: "+5521976276176" };
+const caixaPix = () => `<p class="rotulo">Chave Pix (celular)</p><p class="chave">${PIX.mostrar}</p><button class="bt preto copiar" type="button">Copiar chave Pix</button><p class="nota" role="status">Antes de enviar, confira no banco se o nome que aparece é o da Mari.</p>`;
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".copiar"); if (!b) return;
+  try { await navigator.clipboard.writeText(PIX.copiar); b.textContent = "Chave copiada"; }
+  catch { b.textContent = "Copie o número acima"; }
+});
+document.querySelector("#pix .chavePix").innerHTML = caixaPix();
+$("irPix").onclick = () => $("pix").scrollIntoView();
+$("verLista").onclick = (e) => { e.preventDefault(); document.querySelector(".filtros").scrollIntoView(); };
+
 /* casa que acende */
-const JAN = [[122, 184], [160, 184], [122, 230], [160, 230], [290, 184], [328, 184], [290, 230], [328, 230]];
-$("janelas").innerHTML = JAN.map(([x, y]) => `<rect x="${x}" y="${y}" width="30" height="34" rx="4"/><path d="M${x + 15} ${y}v34M${x} ${y + 17}h30"/>`).join("");
+const JAN = [[122, 188], [160, 188], [122, 238], [160, 238], [290, 188], [328, 188], [290, 238], [328, 238]];
+$("janelas").innerHTML = JAN.map(([x, y]) => `<rect x="${x}" y="${y}" width="30" height="36"/>`).join("");
 function pintarTopo() {
   const n = ITENS.filter((i) => comprados?.has(i.id)).length;
   $("feitos").textContent = n;
@@ -55,7 +67,7 @@ const VOLTA = `<a class="volta" href="#lista">Voltar para a lista</a>`;
 function rota(rolar) {
   const i = atual();
   if (agradecendo && agradecendo !== i?.id) agradecendo = null;
-  $("lista").hidden = !!i; $("pagina").hidden = !i; $("topo").hidden = !!i;
+  $("lista").hidden = !!i; $("pix").hidden = !!i; $("pagina").hidden = !i; $("topo").hidden = !!i;
   document.title = i ? i.nome : "Casa nova da Mari";
   if (i) pintarItem(i); else pintarLista();
   if (rolar) scrollTo({ top: i ? 0 : ler("presentes-rolagem", 0), behavior: "instant" });
@@ -64,25 +76,34 @@ function pintarItem(i) {
   const p = $("pagina");
   if (agradecendo === i.id) return pintarFim(i);
   if (comprados?.has(i.id)) {
-    p.innerHTML = `${VOLTA}<div class="fim">${foto(i)}<h2>Este já foi escolhido</h2><p>Alguém já comprou: ${i.nome}. Ainda tem outros presentes na lista.</p>
-      <div class="acoes"><a class="bt roxo" href="#lista">Ver os outros presentes</a>${podeDesfazer(i.id) ? '<button class="bt claro" id="desfazer" type="button">Fui eu, desfazer</button>' : ""}</div><p class="erro" id="erro" role="alert"></p></div>`;
+    p.innerHTML = `${VOLTA}<div class="fim">${foto(i)}<h2>Este já foi escolhido</h2><p>Alguém já garantiu este presente: ${i.nome}. Ainda tem outros presentes na lista.</p>
+      <div class="acoes"><a class="bt preto" href="#lista">Ver os outros presentes</a>${podeDesfazer(i.id) ? '<button class="bt claro" id="desfazer" type="button">Fui eu, desfazer</button>' : ""}</div><p class="erro" id="erro" role="alert"></p></div>`;
     ligarDesfazer(i); return;
   }
   p.innerHTML = `${VOLTA}<article class="item">${foto(i, i.nome)}<div>
     <h2>${i.nome}</h2><p class="det">${i.detalhe}</p>${preco(i)}${i.preco === null ? "" : "<small>Preço visto em dezembro. Pode ter mudado.</small>"}
     <div class="passos" id="passos">
-      <a class="bt azul" id="comprar" href="${i.link.replaceAll("&", "&amp;")}" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <a class="bt preto" id="comprar" href="${i.link.replaceAll("&", "&amp;")}" target="_blank" rel="noopener">${i.busca ? "Procurar no Mercado Livre" : "Comprar no Mercado Livre"}</a>
+      ${i.busca ? '<p class="nota">O link abre uma busca. Confira se o produto é o mesmo da foto antes de comprar.</p>' : ""}
+      <button class="bt contorno" id="verPix" type="button" aria-expanded="false">Prefiro enviar por Pix</button>
+      <div id="pixItem" class="chavePix" hidden></div>
       <button class="bt claro" id="ja" type="button">Já comprei este presente</button>
       <p class="nota">Para receber na casa certa, peça o endereço de entrega para a Mari.</p>
     </div></div></article>`;
   $("comprar").onclick = () => $("passos").classList.add("voltou");
   $("ja").onclick = () => pintarForm(i);
+  $("verPix").onclick = () => {
+    $("pixItem").innerHTML = caixaPix().replace('<p class="rotulo">', `<p>Valor deste presente: <b>${reais(i.preco)}</b></p><p class="rotulo">`);
+    $("pixItem").hidden = false; $("verPix").hidden = true; porPix = true;
+    if ($("ja")) $("ja").textContent = "Já enviei o Pix deste presente";
+  };
+  porPix = false;
 }
 function pintarForm(i) {
-  $("ja").outerHTML = `<form id="form"><p><b>Você já comprou mesmo?</b> Ao confirmar, este item sai da lista para todo mundo.</p>
+  $("ja").outerHTML = `<form id="form"><p><b>${porPix ? "Você já enviou o Pix?" : "Você já comprou mesmo?"}</b> Ao confirmar, este item sai da lista para todo mundo.</p>
     <label for="nome">Seu nome <span>(opcional, só a Mari vê)</span><input id="nome" maxlength="60" autocomplete="name"></label>
     <label for="recado">Um recado <span>(opcional, só a Mari vê)</span><textarea id="recado" maxlength="400"></textarea></label>
-    <button class="bt roxo" id="confirmar">Sim, já comprei</button><button class="bt" id="nao" type="button">Ainda não</button>
+    <button class="bt preto" id="confirmar">${porPix ? "Sim, já enviei" : "Sim, já comprei"}</button><button class="bt" id="nao" type="button">Ainda não</button>
     <p class="erro" id="erro" role="alert"></p></form>`;
   $("nome").value = ler("presentes-nome", "");
   $("confirmar").focus({ preventScroll: true });
@@ -96,13 +117,14 @@ function pintarForm(i) {
     gravar("presentes-nome", nome);
     agradecendo = i.id;
     try {
-      const r = await loja.marcar(i.id, nome, $("recado").value.trim());
+      const recado = $("recado").value.trim();
+      const r = await loja.marcar(i.id, nome, porPix ? `[Pix] ${recado}`.slice(0, 400) : recado);
       if (r === null) { agradecendo = null; comprados.add(i.id); return rota(); }
       gravar("presentes-meus", { ...ler("presentes-meus", {}), [i.id]: { r, em: Date.now() } });
       comprados.add(i.id); pintarTopo(); rota(true); festa();
     } catch (x) {
       console.error(x); agradecendo = null;
-      b.disabled = false; b.textContent = "Sim, já comprei";
+      b.disabled = false; b.textContent = porPix ? "Sim, já enviei" : "Sim, já comprei";
       erro.textContent = "Não consegui marcar. Confira a internet e tente de novo.";
     }
   };
@@ -110,7 +132,7 @@ function pintarForm(i) {
 function pintarFim(i) {
   if ($("form") && !comprados.has(i.id)) return;
   $("pagina").innerHTML = `<div class="fim">${foto(i)}<h2>Muito obrigada!</h2><p>${i.nome} já saiu da lista, então ninguém vai repetir o seu presente.</p>
-    <div class="acoes"><a class="bt roxo" href="#lista">Voltar para a lista</a><button class="bt claro" id="desfazer" type="button">Marquei sem querer</button></div>
+    <div class="acoes"><a class="bt preto" href="#lista">Voltar para a lista</a><button class="bt claro" id="desfazer" type="button">Marquei sem querer</button></div>
     <p class="nota">Dá para desfazer por 15 minutos.</p><p class="erro" id="erro" role="alert"></p></div>`;
   ligarDesfazer(i);
 }
@@ -127,7 +149,7 @@ function ligarDesfazer(i) {
   };
 }
 function festa() {
-  const cores = ["#7c4dff", "#1f66e5", "#8fc3ff", "#cdbcff", "#4b2bb3"];
+  const cores = ["#0b0b0c", "#55555b", "#8d8d93", "#c9c9ce", "#e4e4e7"];
   for (let n = 0; n < 60; n++) {
     const d = document.createElement("i"); d.className = "papel";
     d.style.cssText = `left:${Math.random() * 100}%;background:${cores[n % 5]};animation-delay:${Math.random() * .8}s`;
